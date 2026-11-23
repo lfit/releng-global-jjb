@@ -32,10 +32,12 @@ fi
 lftools-uv --version > /dev/null
 
 # Print the JSON 'lftools-uv rtd ARGS... --json' reports. With '--missing
-# WHAT', return 2 quietly when lftools-uv reports exactly WHAT, worded as it
-# words it, as not found: "Project 'SLUG'" or "Version 'V' of project 'SLUG'".
-# Any other failure shows its error and returns 1, so an outage or a rejected
-# token cannot pass for "not found".
+# WHAT', return 2 quietly when lftools-uv reports WHAT as not found. From
+# 0.9.0 a read that finds nothing exits 3, and that status is enough. Earlier
+# releases exit 1, as they do for any failure, so there the error must also
+# name exactly WHAT, worded as lftools-uv words it: "Project 'SLUG'" or
+# "Version 'V' of project 'SLUG'". Any other failure shows its error and
+# returns 1, so an outage or a rejected token cannot pass for "not found".
 rtd_json(){
     local missing="" found="" err out line rc=0
     if [[ $1 == --missing ]]; then
@@ -49,7 +51,9 @@ rtd_json(){
         printf '%s\n' "$out"
         return 0
     fi
-    if [[ -n $missing ]] && (( rc == 1 )); then
+    if [[ -n $missing ]] && (( rc == 3 )); then
+        found=1
+    elif [[ -n $missing ]] && (( rc == 1 )); then
         while IFS= read -r line; do
             if [[ $line == "$missing" || $line == "$missing: "* ]]; then
                 found=1
@@ -78,12 +82,16 @@ rtd_project_exists(){
     esac
 }
 
-# Print the Read the Docs version slug of branch $1. Read the Docs lowercases
-# a branch name and replaces each run of characters outside [a-z0-9._-] with a
-# hyphen, so branch stable/scandium is version stable-scandium. Requests pass
-# the branch with --from-branch, so lftools-uv's version_slug() applies the
-# rule; this copy names the version in messages and in the not-found match,
-# so a difference between the two fails the job rather than passing unseen.
+# Print the Read the Docs version slug of branch $1, as lftools-uv derived it
+# before 0.9.1: the lowercased name, with each run of characters outside
+# [a-z0-9._-] replaced by a hyphen, so branch stable/scandium is version
+# stable-scandium. Requests pass the branch with --from-branch, so lftools-uv
+# applies its own rule; this copy names the version in messages, and in the
+# not-found match for the releases that exit 1, where a difference between
+# the two fails the job rather than passing unseen. Later releases follow
+# Read the Docs more closely, so their slug can differ from this one for an
+# unusual name, such as one with a "+", with two hyphens together, or ending
+# in a hyphen.
 rtd_version_slug(){
     printf '%s\n' "$1" | tr '[:upper:]' '[:lower:]' \
         | sed -E 's/[^a-z0-9._-]+/-/g; s/^-+//; s/-+$//'
