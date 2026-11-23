@@ -84,8 +84,8 @@ test_tox_pins_the_version_lf_env_runs () {
         "$REPO_ROOT/jenkins-init-scripts/lf-env.sh")"
     [[ -n $pinned ]] || fail "no default version in lf-env.sh"
     deps="$(grep -E '^deps = lftools-uv' "$REPO_ROOT/tox.ini")"
-    assert_eq "$deps" "deps = lftools-uv{env:LFTOOLS_UV_VERSION_OP:==}{env:LFTOOLS_UV_VERSION:$pinned}
-deps = lftools-uv{env:LFTOOLS_UV_VERSION_OP:==}{env:LFTOOLS_UV_VERSION:$pinned}" "tox.ini lftools-uv deps"
+    assert_eq "$deps" "deps = lftools-uv[pinned]{env:LFTOOLS_UV_VERSION_OP:==}{env:LFTOOLS_UV_VERSION:$pinned}
+deps = lftools-uv[pinned]{env:LFTOOLS_UV_VERSION_OP:==}{env:LFTOOLS_UV_VERSION:$pinned}" "tox.ini lftools-uv deps"
 }
 
 test_stale_lf_env_fetches_lf_env_of_global_jjb_version () {
