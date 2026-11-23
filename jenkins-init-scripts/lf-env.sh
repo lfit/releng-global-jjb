@@ -521,10 +521,14 @@ lf-pyver() {
 #   LFTOOLS_UV_PYTHON the Python version uvx runs it with. uvx downloads that
 #   Python when the build agent does not have it.
 #
-#   Only lftools-uv itself is pinned: uvx resolves its dependencies afresh on
-#   each build agent, to the newest its requirements allow. openstacksdk is
-#   the exception, held below 4.23, as 4.23.0 ships without its data files
-#   and no lftools-uv openstack command can connect to a cloud with it.
+#   Its dependencies are pinned too. lftools-uv is installed with its
+#   'pinned' extra, which names the exact version its lock file records for
+#   every dependency, so each build agent runs the same set until the
+#   lftools-uv version here changes. Releases before 0.11.0 have no such
+#   extra: uvx would resolve their dependencies afresh on each agent, to the
+#   newest their requirements allow, and say nothing. LFTOOLS_UV_VERSION must
+#   therefore be a plain version number, 0.11.0 or later; anything else is an
+#   error.
 #
 #   uvx is found on PATH or in ~/.local/bin, where uv-install.sh puts it, and
 #   installed with the uv installer, honouring UV_VERSION, if neither has it.
@@ -594,12 +598,21 @@ _lf-install-uv () {
 }
 
 _lf-lftools-uv () {
-    local version="${LFTOOLS_UV_VERSION:-0.8.2}"
+    local version="${LFTOOLS_UV_VERSION:-0.11.0}"
     local python="${LFTOOLS_UV_PYTHON:-3.12}"
-    local spec="lftools-uv[openstack]==${version}"
+    local spec="lftools-uv[pinned]==${version}"
     local upstream="https://pypi.org/simple"
     local uvx index
     local -a run
+
+    # The 'pinned' extra is new in 0.11.0. uvx installs a release without it
+    # all the same, with whatever dependencies are newest, and says nothing.
+    if [[ ! $version =~ ^([0-9]+)\.([0-9]+)(\.[0-9]+)*$ ]] ||
+            (( 10#${BASH_REMATCH[1]} == 0 && 10#${BASH_REMATCH[2]} < 11 )); then
+        lf-echo-stderr "lftools-uv: ERROR: LFTOOLS_UV_VERSION must be a plain version," \
+            "0.11.0 or later, the first with a 'pinned' extra: $version"
+        return 1
+    fi
 
     uvx="$(command -v uvx || true)"
     if [[ -z $uvx && -x ~/.local/bin/uvx ]]; then
@@ -609,10 +622,8 @@ _lf-lftools-uv () {
         _lf-install-uv || return 1
         uvx=~/.local/bin/uvx
     fi
-    # openstacksdk 4.23.0 ships without its data files, defaults.json among
-    # them, so the SDK cannot build a connection: keep the environment off it.
     run=(env -u PYTHONPATH -u PYTHONHOME "$uvx" --quiet --python "$python"
-        --from "$spec" --with "openstacksdk<4.23")
+        --from "$spec")
 
     # Fetch the pinned version once per shell, from the build agent's mirror
     # or, while that is unreachable, from PyPI; remember which one worked.

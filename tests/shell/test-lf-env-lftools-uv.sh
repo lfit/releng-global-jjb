@@ -9,8 +9,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 # shellcheck source=jenkins-init-scripts/lf-env.sh
 source "$REPO_ROOT/jenkins-init-scripts/lf-env.sh"
 
-BOUND="--with openstacksdk<4.23"
-PIN="--quiet --python 3.12 --from lftools-uv[openstack]==0.8.2 $BOUND"
+PIN="--quiet --python 3.12 --from lftools-uv[pinned]==0.11.0"
 PYPI="https://pypi.org/simple"
 MIRROR="https://mirror.example/simple"
 
@@ -93,15 +92,40 @@ test_fetches_once_per_shell () {
 
 test_honours_version_and_python_overrides () {
     fake_uvx "$SCRATCH/stubs/uvx"
-    LFTOOLS_UV_VERSION=0.8.0 LFTOOLS_UV_PYTHON=3.13 lftools-uv x > /dev/null
+    LFTOOLS_UV_VERSION=0.12.3 LFTOOLS_UV_PYTHON=3.13 lftools-uv x > /dev/null
     assert_contains "$(uvx_calls)" \
-        "--python 3.13 --from lftools-uv[openstack]==0.8.0 $BOUND --offline"
+        "--python 3.13 --from lftools-uv[pinned]==0.12.3 --offline"
 }
 
-test_keeps_openstacksdk_below_4_23 () {
+test_pins_dependencies_through_the_extra_alone () {
     fake_uvx "$SCRATCH/stubs/uvx"
     lftools-uv openstack --os-cloud vex image cleanup > /dev/null
-    assert_eq "$(uvx_calls | grep -c -F -- "$BOUND ")" 2 "fetch and run"
+    assert_eq "$(uvx_calls | grep -c -F -- "--from lftools-uv[pinned]==0.11.0 ")" 2 "fetch and run"
+    assert_not_contains "$(uvx_calls)" "--with" "uvx calls"
+}
+
+test_rejects_versions_without_the_pinned_extra () {
+    local version
+    fake_uvx "$SCRATCH/stubs/uvx"
+    for version in 0.8.2 0.10.1 0.9 v0.11.0 0.11.0rc1 latest; do
+        rc=0
+        LFTOOLS_UV_VERSION="$version" lftools-uv x > out 2> err || rc=$?
+        assert_eq "$rc" 1 "status for $version"
+        assert_contains "$(cat err)" \
+            "ERROR: LFTOOLS_UV_VERSION must be a plain version, 0.11.0 or later"
+        assert_contains "$(cat err)" "extra: $version"
+        assert_eq "$(cat out)" "" "stdout for $version"
+    done
+    [[ ! -e uvx.log ]] || fail "ran uvx anyway"
+}
+
+test_accepts_versions_with_the_pinned_extra () {
+    local version
+    fake_uvx "$SCRATCH/stubs/uvx"
+    for version in 0.11.0 0.11 0.12.3 0.100.0 1.0.0 10.2; do
+        assert_eq "$(LFTOOLS_UV_VERSION="$version" lftools-uv x)" "lftools-uv ran" "stdout for $version"
+        assert_contains "$(uvx_calls)" "--from lftools-uv[pinned]==$version --offline"
+    done
 }
 
 test_reads_index_from_pip_conf () {
@@ -125,7 +149,7 @@ test_falls_back_to_pypi_when_mirror_fails () {
     export PIP_INDEX_URL="$MIRROR" FAKE_UVX_BAD_INDEX="$MIRROR"
     out="$(lftools-uv x 2> err)"
     assert_eq "$out" "lftools-uv ran" "stdout"
-    assert_contains "$(cat err)" "WARNING: could not fetch lftools-uv[openstack]==0.8.2 from $MIRROR"
+    assert_contains "$(cat err)" "WARNING: could not fetch lftools-uv[pinned]==0.11.0 from $MIRROR"
     assert_eq "$(uvx_calls)" "uvx $PIN --default-index $MIRROR lftools-uv --version
 uvx $PIN --default-index $PYPI lftools-uv --version
 uvx $PIN --offline --default-index $PYPI lftools-uv x" "uvx calls"

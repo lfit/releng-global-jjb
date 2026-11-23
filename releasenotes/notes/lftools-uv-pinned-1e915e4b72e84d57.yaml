@@ -1,0 +1,31 @@
+---
+upgrade:
+  - |
+    The ``lftools-uv`` function in ``lf-env.sh`` runs lftools-uv 0.11.0, up
+    from 0.8.2, with its ``pinned`` extra. The extra names the exact version
+    lftools-uv's lock file records for every dependency, so each build agent
+    runs the same set until the lftools-uv version in ``lf-env.sh`` changes.
+    Before, ``uvx`` resolved the dependencies afresh on each agent, to the
+    newest their requirements allowed, which is how agents took up
+    openstacksdk 4.23.0 as soon as their package index listed it. The bound
+    that kept openstacksdk below 4.23 is gone: the extra pins 4.22.0.
+
+    ``LFTOOLS_UV_VERSION`` must be a plain version number, 0.11.0 or later,
+    and the function refuses anything else. Earlier releases have no
+    ``pinned`` extra, and ``uvx`` installs one all the same, with floating
+    dependencies, and says nothing. The ``lftools`` and ``license`` tox
+    environments ask for the extra too.
+
+    Rollout: build agents that clone global-jjb's ``master`` when they
+    boot, as ONAP's and O-RAN-SC's do, run this ``lf-env.sh`` as soon as it
+    merges, with the job scripts of the global-jjb their project pins.
+    lftools-uv 0.9.0 and later exit 3 when a Read the Docs read finds no
+    such project or version, and ``rtdv3.sh`` accepts that only from the
+    change before this one, so a project in that position that runs the
+    rtdv3 jobs must pin a global-jjb with that ``rtdv3.sh`` first.
+
+    Since 0.8.2, lftools-uv also derives a Read the Docs version slug from a
+    branch name as Read the Docs does, which changes the version
+    ``rtdv3.sh`` addresses for an unusual name such as one ending in a
+    hyphen. It no longer depends on pygerrit2, the one dependency an agent
+    had to build from source, or on osc-lib.
