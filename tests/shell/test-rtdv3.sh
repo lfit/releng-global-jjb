@@ -127,6 +127,16 @@ test_verify_fails_on_not_found_with_another_status () {
     assert_eq "$rc" 1 "status"
 }
 
+# lftools-uv 0.9.0 and later exit 3 when a read finds nothing
+test_verify_reports_missing_project_by_status () {
+    rtd_setup
+    export JOB_NAME=rtdv3-global-verify-master
+    answer project-details 3 "" "$PROJECT_404"
+    run_rtdv3
+    assert_eq "$rc" 0 "status"
+    assert_contains "$(cat out)" "Project not found, merge will create project"
+}
+
 test_merge_on_master_builds_latest () {
     rtd_setup
     answer_happy_merge
@@ -141,6 +151,15 @@ test_merge_creates_missing_project () {
     rtd_setup
     answer_happy_merge
     answer project-details.1 1 "" "$PROJECT_404"
+    run_rtdv3
+    assert_eq "$rc" 0 "status"
+    assert_eq "$(grep -c 'rtd project-create onap-cps' calls)" 1 "project-create calls"
+}
+
+test_merge_creates_missing_project_by_status () {
+    rtd_setup
+    answer_happy_merge
+    answer project-details.1 3 "" "$PROJECT_404"
     run_rtdv3
     assert_eq "$rc" 0 "status"
     assert_eq "$(grep -c 'rtd project-create onap-cps' calls)" 1 "project-create calls"
@@ -161,6 +180,17 @@ test_merge_fails_when_subproject_list_fails () {
     answer subproject-list 1 "" "Error: Subproject list for project 'onap' failed with HTTP 500"
     run_rtdv3
     assert_eq "$rc" 1 "status"
+    assert_not_contains "$(calls)" "subproject-create"
+}
+
+test_merge_fails_when_an_unguarded_read_finds_nothing () {
+    rtd_setup
+    answer_happy_merge
+    # Status 3 means "not found" only where the script asks whether one exists
+    answer subproject-list 3 "" "Error: Subproject list for project 'onap' not found"
+    run_rtdv3
+    assert_eq "$rc" 1 "status"
+    assert_contains "$(cat out)" "failed with exit status 3"
     assert_not_contains "$(calls)" "subproject-create"
 }
 
@@ -257,6 +287,20 @@ test_merge_on_slashed_branch_fails_when_slug_rules_differ () {
     run_rtdv3
     assert_eq "$rc" 1 "status"
     assert_not_contains "$(calls)" "project-build-trigger"
+}
+
+test_merge_on_branch_discovers_version_by_status () {
+    rtd_setup
+    answer_happy_merge
+    export GERRIT_BRANCH=feature+x
+    # lftools-uv 0.9.1 and later name this version featurex, the script feature-x
+    answer project-version-details.1 3 "" "Error: Version 'featurex' of project 'onap-cps' not found"
+    answer project-version-details.2 0 '{"slug": "featurex", "active": false}'
+    run_rtdv3
+    assert_eq "$rc" 0 "status"
+    assert_eq "$(grep -c 'project-build-trigger onap-cps latest --from-branch' calls)" 1 "latest builds"
+    assert_contains "$(calls)" "rtd project-build-trigger onap-cps feature+x --from-branch --json"
+    assert_contains "$(calls)" "lftools-uv rtd project-version-update onap-cps feature+x true --from-branch"
 }
 
 test_merge_on_branch_fails_when_version_lookup_fails () {

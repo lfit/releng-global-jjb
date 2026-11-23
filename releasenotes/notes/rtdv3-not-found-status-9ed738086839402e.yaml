@@ -1,0 +1,16 @@
+---
+fixes:
+  - |
+    ``rtdv3.sh`` takes exit status 3 from an lftools-uv read as "not found".
+    lftools-uv 0.9.0 and later exit 3 when Read the Docs has no such project
+    or version; earlier releases exit 1 and say so in the error alone, which
+    was the one form the script accepted. With ``LFTOOLS_UV_VERSION`` set to
+    0.9.0 or later, a verify job for a project not yet on Read the Docs
+    failed, and a merge job could neither create that project nor build a
+    branch Read the Docs had not seen. The script still accepts the earlier
+    form.
+
+    Rollout: bump the global-jjb submodule to a release with this change
+    before ``lf-env.sh`` moves to a later lftools-uv. Jobs take ``rtdv3.sh``
+    from the global-jjb a ci-management repository pins, but ONAP's build
+    agents take ``lf-env.sh`` from global-jjb's ``master`` when they boot.
