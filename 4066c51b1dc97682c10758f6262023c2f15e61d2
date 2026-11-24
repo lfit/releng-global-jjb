@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41420ed_e60f5d7d",
+        "filename": "jenkins-init-scripts/lf-env.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 605
+      },
+      "writtenOn": "2026-11-24T18:45:33Z",
+      "side": 1,
+      "message": "Done. Agreed, it explained the hazard without saying what the code does about it. It now reads: given an earlier release, uvx would quietly install it without the extra, with every dependency unpinned, so refuse any version before 0.11.0, and anything that is not a plain version number.",
+      "parentUuid": "9cd89fdd_6502d1c0",
+      "revId": "4066c51b1dc97682c10758f6262023c2f15e61d2",
+      "serverId": "f2a2391d-0403-4fa5-b183-4056999a8a09"
+    }
+  ]
+}
