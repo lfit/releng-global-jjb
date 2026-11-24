@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd89fdd_6502d1c0",
+        "filename": "jenkins-init-scripts/lf-env.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 192
+      },
+      "writtenOn": "2026-11-24T17:36:19Z",
+      "side": 1,
+      "message": "This comment isn\u0027t very clear. It seems to be describing what would happen if the code below wasn\u0027t present. If I\u0027m understanding this correctly, I think the comment should be something more like \"uvx would allow installing earlier versions where this extra is not defined, so we will catch that case and return 1 instead.\"",
+      "range": {
+        "startLine": 608,
+        "startChar": 4,
+        "endLine": 609,
+        "endChar": 76
+      },
+      "revId": "8f565999b2fe95c1a19889ed3cf675326602b5a2",
+      "serverId": "f2a2391d-0403-4fa5-b183-4056999a8a09"
+    }
+  ]
+}
