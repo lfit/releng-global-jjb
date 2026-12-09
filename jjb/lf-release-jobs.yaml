@@ -88,16 +88,19 @@
             - lf-provide-maven-settings-cleanup
       - config-file-provider:
           files:
-            - file-id: sigul-config
+            - file-id: "{sigul_config_file_id|sigul-config}"
               variable: SIGUL_CONFIG
-            - file-id: sigul-password
+            - file-id: "{sigul_password_file_id|sigul-password}"
               variable: SIGUL_PASSWORD
-            - file-id: sigul-pki
+            - file-id: "{sigul_pki_file_id|sigul-pki}"
               variable: SIGUL_PKI
             - file-id: signing-pubkey
               variable: SIGNING_PUBKEY
       - shell: !include-raw-escape: ../shell/sigul-configuration.sh
       - shell: !include-raw-escape: ../shell/sigul-install.sh
+      - inject:
+          properties-content: |
+            SIGUL_CLIENT_IMAGE={sigul_client_image|}
       - lf-release
 
 - job-template:
@@ -249,16 +252,19 @@
             - lf-provide-maven-settings-cleanup
       - config-file-provider:
           files:
-            - file-id: sigul-config
+            - file-id: "{sigul_config_file_id|sigul-config}"
               variable: SIGUL_CONFIG
-            - file-id: sigul-password
+            - file-id: "{sigul_password_file_id|sigul-password}"
               variable: SIGUL_PASSWORD
-            - file-id: sigul-pki
+            - file-id: "{sigul_pki_file_id|sigul-pki}"
               variable: SIGUL_PKI
             - file-id: signing-pubkey
               variable: SIGNING_PUBKEY
       - shell: !include-raw-escape: ../shell/sigul-configuration.sh
       - shell: !include-raw-escape: ../shell/sigul-install.sh
+      - inject:
+          properties-content: |
+            SIGUL_CLIENT_IMAGE={sigul_client_image|}
       - lf-release
 
 - job-template:
@@ -460,11 +466,11 @@
       - lf-infra-pre-build
       - config-file-provider:
           files:
-            - file-id: sigul-config
+            - file-id: "{sigul_config_file_id|sigul-config}"
               variable: SIGUL_CONFIG
-            - file-id: sigul-password
+            - file-id: "{sigul_password_file_id|sigul-password}"
               variable: SIGUL_PASSWORD
-            - file-id: sigul-pki
+            - file-id: "{sigul_pki_file_id|sigul-pki}"
               variable: SIGUL_PKI
             - file-id: signing-pubkey
               variable: SIGNING_PUBKEY
@@ -476,6 +482,7 @@
           properties-content: |
             PYPI_INDEX={pypi-stage-index}
             REPOSITORY={pypi-repo}
+            SIGUL_CLIENT_IMAGE={sigul_client_image|}
       - shell: !include-raw-escape: ../shell/release-job.sh
 
 - job-template:
@@ -670,11 +677,11 @@
       - lf-infra-pre-build
       - config-file-provider:
           files:
-            - file-id: sigul-config
+            - file-id: "{sigul_config_file_id|sigul-config}"
               variable: SIGUL_CONFIG
-            - file-id: sigul-password
+            - file-id: "{sigul_password_file_id|sigul-password}"
               variable: SIGUL_PASSWORD
-            - file-id: sigul-pki
+            - file-id: "{sigul_pki_file_id|sigul-pki}"
               variable: SIGUL_PKI
             - file-id: signing-pubkey
               variable: SIGNING_PUBKEY
@@ -684,6 +691,9 @@
               variable: ACCOUNT_NAME_FILE
       - shell: !include-raw-escape: ../shell/sigul-configuration.sh
       - shell: !include-raw-escape: ../shell/sigul-install.sh
+      - inject:
+          properties-content: |
+            SIGUL_CLIENT_IMAGE={sigul_client_image|}
       - lf-release
 
 - job-template:

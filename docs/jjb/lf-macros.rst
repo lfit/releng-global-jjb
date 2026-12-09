@@ -329,6 +329,19 @@ Requires ``SIGUL_BRIDGE_IP`` configured as a global envvar.
     :sign-dir: Directory to sign.
     :sign-mode: serial|parallel
 
+:Optional Parameters:
+    :sigul_client_image: Container image of the Sigul client to sign with,
+        in place of a client installed on the build agent or the image built
+        from ``docker/Dockerfile``. Name it by digest. The agent needs
+        Docker, and an image of the 1.x client for a 1.x bridge.
+        (default: empty, the earlier behaviour)
+    :sigul_config_file_id: Managed file holding the Sigul client
+        configuration. (default: sigul-config)
+    :sigul_password_file_id: Managed file holding the Sigul key
+        passphrase. (default: sigul-password)
+    :sigul_pki_file_id: Managed file holding the encrypted Sigul client
+        NSS database. (default: sigul-pki)
+
 lf-infra-provide-docker-cleanup
 -------------------------------
 

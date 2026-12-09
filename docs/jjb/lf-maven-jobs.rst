@@ -496,6 +496,17 @@ directory is then used later to deploy to Nexus.
     :sbom-path: SBOM execution path.
         (default: $WORKSPACE)
     :sign-artifacts: Sign artifacts with Sigul. (default: false)
+    :sigul_client_image: Container image of the Sigul client to sign with,
+        in place of a client installed on the build agent or the image built
+        from ``docker/Dockerfile``. Name it by digest. The agent needs
+        Docker, and an image of the 1.x client for a 1.x bridge.
+        (default: empty, the earlier behaviour)
+    :sigul_config_file_id: Managed file holding the Sigul client
+        configuration. (default: sigul-config)
+    :sigul_password_file_id: Managed file holding the Sigul key
+        passphrase. (default: sigul-password)
+    :sigul_pki_file_id: Managed file holding the encrypted Sigul client
+        NSS database. (default: sigul-pki)
     :stream: Keyword that represents a release code-name.
         Often the same as the branch. (default: master)
     :submodule-recursive: Whether to checkout submodules recursively.

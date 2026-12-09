@@ -296,6 +296,23 @@ trigger, and builders definition. This anchor is the common template.
 JJB Templates
 -------------
 
+Every release template signs the git tag with Sigul. These optional
+parameters, set in a project's ``global`` defaults so
+that all its signing jobs follow them, choose the managed files and the
+client:
+
+    :sigul_client_image: Container image of the Sigul client to sign with,
+        in place of a client installed on the build agent or the image built
+        from ``docker/Dockerfile``. Name it by digest. The agent needs
+        Docker, and an image of the 1.x client for a 1.x bridge.
+        (default: empty, the earlier behaviour)
+    :sigul_config_file_id: Managed file holding the Sigul client
+        configuration. (default: sigul-config)
+    :sigul_password_file_id: Managed file holding the Sigul key
+        passphrase. (default: sigul-password)
+    :sigul_pki_file_id: Managed file holding the encrypted Sigul client
+        NSS database. (default: sigul-pki)
+
 Release Merge
 ~~~~~~~~~~~~~
 
