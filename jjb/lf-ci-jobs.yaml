@@ -31,6 +31,7 @@
     packer-builder: openstack
     packer-cloud-settings: packer-cloud-env
     packer-version: 1.9.1
+    packer-sha256: ""
 
     #####################
     # Job Configuration #
@@ -52,6 +53,7 @@
           branch: "{branch}"
       - lf-packer-parameters:
           packer-version: "{packer-version}"
+          packer-sha256: "{packer-sha256}"
 
     wrappers:
       - lf-infra-wrappers:
@@ -80,6 +82,10 @@
           name: PACKER_VERSION
           default: "{packer-version}"
           description: Packer version to download and install.
+      - string:
+          name: PACKER_SHA256
+          default: "{packer-sha256}"
+          description: Reviewed SHA-256 of the Packer linux_amd64 zip.
 
 - parameter:
     name: lf-puppet-parameters
@@ -1482,6 +1488,7 @@
           branch: "{branch}"
       - lf-packer-parameters:
           packer-version: "{packer-version}"
+          packer-sha256: "{packer-sha256}"
       - bool:
           name: UPDATE_CLOUD_IMAGE
           default: "{update-cloud-image}"
@@ -1494,6 +1501,7 @@
           packer-builder: "{packer-builder}"
           packer-cloud-settings: "{packer-cloud-settings}"
           packer-version: "{packer-version}"
+          packer-sha256: "{packer-sha256}"
           platform: "{platforms}"
           template: "{templates}"
           update-cloud-image: "{update-cloud-image}"
@@ -1809,6 +1817,7 @@
           openstack-cloud: "{openstack-cloud}"
           packer-cloud-settings: "{packer-cloud-settings}"
           packer-version: "{packer-version}"
+          packer-sha256: "{packer-sha256}"
 
 - job-template:
     name: "{project-name}-packer-verify"
