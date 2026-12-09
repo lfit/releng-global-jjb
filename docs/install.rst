@@ -249,5 +249,8 @@ jjb/ci-management/packer.yaml:
 **Optional parameters**:
 
 :branch: The git branch to build from. (default: master)
-:packer-version: The version of packer to install in the build minion,
-    when packer is not available. (default: <defined by global-jjb>)
+:packer-version: The exact Packer version to install on the build agent (default: 1.9.1).
+:packer-sha256: Reviewed SHA-256 of the ``linux_amd64`` zip for that version.
+    Required for versions other than 1.9.1 and 1.2.3. To run offline, place
+    ``packer_<version>_linux_amd64.zip`` in the workspace; the installer checks
+    its digest on every use. A preinstalled binary does not replace the archive.
