@@ -1116,6 +1116,10 @@
           sign-artifacts: "{sign-artifacts}"
           sign-dir: "$WORKSPACE/m2repo"
           sign-mode: "{sign-mode}"
+          sigul_config_file_id: "{sigul_config_file_id|sigul-config}"
+          sigul_password_file_id: "{sigul_password_file_id|sigul-password}"
+          sigul_pki_file_id: "{sigul_pki_file_id|sigul-pki}"
+          sigul_client_image: "{sigul_client_image|}"
       - lf-maven-stage:
           mvn-global-settings: "{mvn-global-settings}"
           mvn-settings: "{mvn-settings}"
@@ -1240,6 +1244,10 @@
           sign-artifacts: "{sign-artifacts}"
           sign-dir: "$WORKSPACE/m2repo"
           sign-mode: "{sign-mode}"
+          sigul_config_file_id: "{sigul_config_file_id|sigul-config}"
+          sigul_password_file_id: "{sigul_password_file_id|sigul-password}"
+          sigul_pki_file_id: "{sigul_pki_file_id|sigul-pki}"
+          sigul_client_image: "{sigul_client_image|}"
       # NO lf-maven-stage
       # NO lf-maven-central
       - lf-provide-maven-settings-cleanup

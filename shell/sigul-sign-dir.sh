@@ -35,6 +35,57 @@ if ! declare -F lftools-uv > /dev/null; then
     fi
 fi
 
+# With SIGUL_CLIENT_IMAGE set, sign in that image of the Sigul client and in
+# nothing else: neither a client installed on the agent nor the image built
+# from docker/Dockerfile. The image runs as the agent's user, with HOME,
+# where sigul-configuration.sh unpacked the client's NSS database, the
+# directories of the two managed files, and SIGN_DIR mounted at the same
+# paths. An image of the 1.x client is needed for a 1.x bridge.
+if [[ -n "${SIGUL_CLIENT_IMAGE:-}" ]]; then
+    echo "INFO: Signing in the Sigul client image ${SIGUL_CLIENT_IMAGE}"
+    docker pull "${SIGUL_CLIENT_IMAGE}"
+    declare -A seen=()
+    mounts=()
+    for dir in "${HOME}" "$(dirname "${SIGUL_CONFIG}")" \
+            "$(dirname "${SIGUL_PASSWORD}")" "${SIGN_DIR}"; do
+        if [[ -z "${seen[$dir]:-}" ]]; then
+            seen[$dir]=1
+            mounts+=(--mount "type=bind,source=${dir},target=${dir}")
+        fi
+    done
+    docker run --rm -i \
+        --security-opt label=disable \
+        -u "$(id -u):$(id -g)" \
+        -e HOME="${HOME}" \
+        -e USER="${USER:-jenkins}" \
+        -e SIGUL_KEY="${SIGUL_KEY}" \
+        -e SIGUL_CONFIG="${SIGUL_CONFIG}" \
+        -e SIGUL_PASSWORD="${SIGUL_PASSWORD}" \
+        -e SIGN_DIR="${SIGN_DIR}" \
+        "${mounts[@]}" \
+        -w "${SIGN_DIR}" \
+        --entrypoint bash \
+        "${SIGUL_CLIENT_IMAGE}" -s <<'SIGN'
+set -eu -o pipefail
+sigul --version
+count=0
+while IFS= read -r -d '' file; do
+    sigul --batch -c "${SIGUL_CONFIG}" sign-data -a -o "${file}.asc" \
+        "${SIGUL_KEY}" "${file}" < "${SIGUL_PASSWORD}"
+    count=$((count + 1))
+done < <(find "${SIGN_DIR}" -type f ! -name "*.asc" ! -name "*.md5" \
+    ! -name "*.sha1" ! -name "_maven.repositories" \
+    ! -name "_remote.repositories" ! -name "*.lastUpdated" \
+    ! -name "maven-metadata-local.xml" ! -name "maven-metadata.xml" -print0)
+if [[ ${count} -eq 0 ]]; then
+    echo "ERROR: No files to sign in ${SIGN_DIR}"
+    exit 1
+fi
+echo "INFO: Signed ${count} files"
+SIGN
+    exit 0
+fi
+
 # Detect the OS using /etc/os-release (works on all modern distros)
 # Falls back to facter for legacy images that still have it installed.
 # VERSION_ID carries what both facter facts reported on the platforms

@@ -371,7 +371,54 @@ tag-git-repo(){
         SIGUL_MAX_RETRIES="${SIGUL_MAX_RETRIES:-5}"
         SIGUL_RETRY_DELAY="${SIGUL_RETRY_DELAY:-15}"
 
-        if command -v sigul &>/dev/null; then
+        if [[ -n "${SIGUL_CLIENT_IMAGE:-}" ]]; then
+            # The Sigul client image the job names, and nothing else: see
+            # sigul-sign-dir.sh. The repository, HOME (with the client's
+            # NSS database) and the managed files' directories are mounted
+            # at the same paths; the image runs as the agent's user.
+            echo "INFO: Signing git tag in the Sigul client image ${SIGUL_CLIENT_IMAGE}"
+            docker pull "${SIGUL_CLIENT_IMAGE}"
+            declare -A seen=()
+            mounts=()
+            for dir in "$(pwd)" "${HOME}" "$(dirname "${SIGUL_CONFIG}")" \
+                    "$(dirname "${SIGUL_PASSWORD}")"; do
+                if [[ -z "${seen[$dir]:-}" ]]; then
+                    seen[$dir]=1
+                    mounts+=(--mount "type=bind,source=${dir},target=${dir}")
+                fi
+            done
+            docker run --rm -i \
+                --security-opt label=disable \
+                -u "$(id -u):$(id -g)" \
+                -e HOME="${HOME}" \
+                -e USER="${USER:-jenkins}" \
+                -e SIGUL_KEY="${SIGUL_KEY}" \
+                -e SIGUL_CONFIG="${SIGUL_CONFIG}" \
+                -e SIGUL_PASSWORD="${SIGUL_PASSWORD}" \
+                -e GIT_TAG="${GIT_TAG}" \
+                -e SIGUL_MAX_RETRIES="${SIGUL_MAX_RETRIES}" \
+                -e SIGUL_RETRY_DELAY="${SIGUL_RETRY_DELAY}" \
+                "${mounts[@]}" \
+                -w "$(pwd)" \
+                --entrypoint bash \
+                "${SIGUL_CLIENT_IMAGE}" -s <<'SIGN'
+set -eu -o pipefail
+for attempt in $(seq 1 "${SIGUL_MAX_RETRIES}"); do
+    if sigul --batch -c "${SIGUL_CONFIG}" sign-git-tag \
+            "${SIGUL_KEY}" "${GIT_TAG}" < "${SIGUL_PASSWORD}"; then
+        echo "INFO: Successfully signed git tag (attempt ${attempt}/${SIGUL_MAX_RETRIES})"
+        exit 0
+    fi
+    if [[ ${attempt} -lt ${SIGUL_MAX_RETRIES} ]]; then
+        echo "WARN: sigul sign-git-tag failed (attempt ${attempt}/${SIGUL_MAX_RETRIES})," \
+            "retrying in ${SIGUL_RETRY_DELAY}s..."
+        sleep "${SIGUL_RETRY_DELAY}"
+    fi
+done
+echo "ERROR: sigul sign-git-tag failed after ${SIGUL_MAX_RETRIES} attempts"
+exit 1
+SIGN
+        elif command -v sigul &>/dev/null; then
             # Native sigul available (CentOS 7)
             echo "INFO: Using native sigul for git tag signing"
             for attempt in $(seq 1 "$SIGUL_MAX_RETRIES"); do

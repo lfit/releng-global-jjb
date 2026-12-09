@@ -1,0 +1,21 @@
+---
+features:
+  - |
+    Sign with a container image of the Sigul client named by the new
+    ``sigul_client_image`` parameter of ``lf-sigul-sign-dir``, the Maven
+    stage templates and every release template. When set,
+    ``sigul-sign-dir.sh`` and ``release-job.sh`` run ``sign-data`` and
+    ``sign-git-tag`` in that image, and use neither a client on the build
+    agent nor the image built from ``docker/Dockerfile``. This is what a
+    1.x Sigul bridge needs, which the 0.207 client cannot reach.
+  - |
+    New parameters ``sigul_config_file_id``, ``sigul_password_file_id``
+    and ``sigul_pki_file_id`` name the managed files holding the Sigul
+    credentials. A project can add a second set of files beside the
+    existing ones and switch every signing job to it, and back, by
+    setting these and ``sigul_client_image`` in its ``global`` defaults.
+upgrade:
+  - |
+    No change for projects that set none of the new parameters: they
+    default to ``sigul-config``, ``sigul-password``, ``sigul-pki`` and no
+    image, which is the earlier behaviour.
