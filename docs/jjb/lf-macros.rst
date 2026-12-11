@@ -135,6 +135,8 @@ Run `packer build` to build system images.
 
 :Optional parameters:
 
+    :packer-sha256: Reviewed SHA-256 of the Linux AMD64 zip; required for
+        versions other than 1.9.1 and 1.2.3.
     :update-cloud-image: Submit a change request to update new built cloud
         image to Jenkins.
 
@@ -150,6 +152,11 @@ Run ``packer validate`` to verify packer configuration.
     :packer-cloud-settings: Cloud configuration file. Loaded on the build
         server as CLOUDENV environment variable.
     :packer-version: Version of packer to use.
+
+:Optional parameters:
+
+    :packer-sha256: Reviewed SHA-256 of the Linux AMD64 zip; required for
+        versions other than 1.9.1 and 1.2.3.
 
 lf-infra-push-gerrit-patch
 --------------------------

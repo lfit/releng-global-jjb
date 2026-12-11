@@ -83,6 +83,8 @@ Parameters useful for packer related tasks.
 
     :packer-version: Version of packer to install / use.
         (shell: PACKER_VERSION)
+    :packer-sha256: Reviewed SHA-256 for the Packer linux_amd64 zip.
+        (shell: PACKER_SHA256)
 
 lf-packer-verify-file-paths
 ---------------------------
@@ -788,7 +790,9 @@ environment.
         (default: vex).
     :packer-cloud-settings: Name of settings file containing credentials
         for the cloud that packer will build on. (default: packer-cloud-env)
-    :packer-version: Version of packer to install / use in build. (default: 1.0.2)
+    :packer-version: Exact Packer version to install (default: 1.9.1).
+    :packer-sha256: SHA-256 of the Linux AMD64 zip; required for versions
+        other than 1.9.1 and 1.2.3.
     :stream: Keyword that represents a release code-name.
         Often the same as the branch. (default: master)
     :submodule-recursive: Whether to checkout submodules recursively.
@@ -858,7 +862,9 @@ environment.
         (default: vex).
     :packer-cloud-settings: Name of settings file containing credentials
         for the cloud that packer will build on. (default: packer-cloud-env)
-    :packer-version: Version of packer to install / use in build. (default: 1.0.2)
+    :packer-version: Exact Packer version to install (default: 1.9.1).
+    :packer-sha256: SHA-256 of the Linux AMD64 zip; required for versions
+        other than 1.9.1 and 1.2.3.
     :stream: Keyword that represents a release code-name.
         Often the same as the branch. (default: master)
     :submodule-recursive: Whether to checkout submodules recursively.
@@ -912,7 +918,9 @@ successful verify build, the merge job will not build the same image.
         (default: vex).
     :packer-cloud-settings: Name of settings file containing credentials
         for the cloud that packer will build on. (default: packer-cloud-env)
-    :packer-version: Version of packer to install / use in build. (default: 1.0.2)
+    :packer-version: Exact Packer version to install (default: 1.9.1).
+    :packer-sha256: SHA-256 of the Linux AMD64 zip; required for versions
+        other than 1.9.1 and 1.2.3.
     :stream: Keyword that represents a release code-name.
         Often the same as the branch. (default: master)
     :submodule-recursive: Whether to checkout submodules recursively.
