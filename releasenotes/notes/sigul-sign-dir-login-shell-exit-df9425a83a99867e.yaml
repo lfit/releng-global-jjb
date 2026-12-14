@@ -1,0 +1,12 @@
+---
+fixes:
+  - |
+    ``sigul-sign-dir.sh`` no longer fails a step after signing in the Sigul
+    client image named by ``sigul_client_image``. The script runs as a
+    login shell, as its shebang asks, and that branch ended with an
+    explicit ``exit 0``, on which a login shell runs ``~/.bash_logout``.
+    On agents whose shell starts at ``SHLVL`` 1, Ubuntu's runs
+    ``clear_console``, which fails without a terminal, so a directory
+    that had been signed failed the build. Seen on ONAP's
+    ``ubuntu2204-docker-8c-8g`` agents. Signing on the agent's own client
+    or the image built from ``docker/Dockerfile`` was not affected.

@@ -81,6 +81,25 @@ test_sign_dir_fails_when_signing_fails () {
     fi
 }
 
+# Jenkins runs the script as its shebang asks, a login shell, at SHLVL 1
+# on some agents. Ubuntu's ~/.bash_logout then runs clear_console, which
+# fails without a terminal, and a login shell runs ~/.bash_logout on an
+# explicit 'exit': under 'set -e' that turned a signed directory into a
+# failed step. This .bash_logout fails the same way at SHLVL 1.
+test_sign_dir_succeeds_in_a_login_shell () {
+    logging_docker
+    forbidden_tools
+    signing_environment
+    # run_test makes $SCRATCH/home the HOME.
+    cat > "$SCRATCH/home/.bash_logout" <<'SH'
+if [ "$SHLVL" = 1 ]; then false; fi
+SH
+    env SHLVL=0 bash --noprofile -l "$REPO_ROOT/shell/sigul-sign-dir.sh" \
+        > "$SCRATCH/out" 2>&1 \
+        || fail "sigul-sign-dir.sh failed in a login shell: $(cat "$SCRATCH/out")"
+    assert_contains "$(cat "$SCRATCH/docker.log")" "docker run" "docker calls"
+}
+
 # The tag-git-repo function of release-job.sh, alone.
 tag_function () {
     awk '/^tag-git-repo\(\)\{/,/^}$/' "$REPO_ROOT/shell/release-job.sh"
