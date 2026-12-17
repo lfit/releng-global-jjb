@@ -164,9 +164,7 @@
 - job-template:
     name: "{project-name}-go-snyk-cli-{stream}"
     id: gerrit-go-snyk-cli
-    <<: *lf_go_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_go_snyk_cli
+    <<: [*lf_go_snyk_cli, *lf_go_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -200,9 +198,7 @@
 - job-template:
     name: "{project-name}-go-snyk-cli-{stream}"
     id: github-go-snyk-cli
-    <<: *lf_go_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_go_snyk_cli
+    <<: [*lf_go_snyk_cli, *lf_go_common]
 
     properties:
       - lf-infra-properties:
@@ -270,9 +266,7 @@
 - job-template:
     name: "{project-name}-go-verify-{stream}"
     id: gerrit-go-verify
-    <<: *lf_go_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_go_verify
+    <<: [*lf_go_verify, *lf_go_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -300,9 +294,7 @@
 - job-template:
     name: "{project-name}-go-verify-{stream}"
     id: github-go-verify
-    <<: *lf_go_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_go_verify
+    <<: [*lf_go_verify, *lf_go_common]
 
     properties:
       - github:
@@ -426,8 +418,7 @@
 - job-template:
     name: "{project-name}-nexus-iq-go-clm-{stream}"
     id: gerrit-nexus-iq-go-clm
-    <<: *lf_go_common
-    <<: *lf_nexus_iq_go_clm
+    <<: [*lf_nexus_iq_go_clm, *lf_go_common]
 
     ######################
     # Default parameters #

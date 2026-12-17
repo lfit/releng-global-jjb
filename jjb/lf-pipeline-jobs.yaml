@@ -89,9 +89,7 @@
     name: "{project-name}-pipeline-verify-{stream}"
     id: gerrit-pipeline-verify
     concurrent: true
-    <<: *lf_pipeline_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_pipeline_verify
+    <<: [*lf_pipeline_verify, *lf_pipeline_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -120,9 +118,7 @@
     name: "{project-name}-pipeline-verify-{stream}"
     id: github-pipeline-verify
     concurrent: true
-    <<: *lf_pipeline_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_pipeline_verify
+    <<: [*lf_pipeline_verify, *lf_pipeline_common]
 
     properties:
       - lf-infra-properties:

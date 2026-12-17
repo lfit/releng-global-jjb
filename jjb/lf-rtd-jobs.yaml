@@ -93,9 +93,7 @@
 - job-template:
     name: "{project-name}-rtd-merge-{stream}"
     id: gerrit-rtd-merge
-    <<: *lf_rtd_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_rtd_merge
+    <<: [*lf_rtd_merge, *lf_rtd_common]
 
     triggers:
       - gerrit:
@@ -114,9 +112,7 @@
 - job-template:
     name: "{project-name}-rtd-merge-{stream}"
     id: github-rtd-merge
-    <<: *lf_rtd_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_rtd_merge
+    <<: [*lf_rtd_merge, *lf_rtd_common]
 
     properties:
       - lf-infra-properties:
@@ -194,9 +190,7 @@
     name: "{project-name}-rtd-verify-{stream}"
     id: gerrit-rtd-verify
     concurrent: true
-    <<: *lf_rtd_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_rtd_verify
+    <<: [*lf_rtd_verify, *lf_rtd_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -230,9 +224,7 @@
     name: "{project-name}-rtd-verify-{stream}"
     id: github-rtd-verify
     concurrent: true
-    <<: *lf_rtd_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_rtd_verify
+    <<: [*lf_rtd_verify, *lf_rtd_common]
 
     properties:
       - lf-infra-properties:

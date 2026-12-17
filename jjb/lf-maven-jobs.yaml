@@ -228,9 +228,7 @@
 - job-template:
     name: "{project-name}-maven-clm-{stream}"
     id: gerrit-maven-clm
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_clm
+    <<: [*lf_maven_clm, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -264,9 +262,7 @@
 - job-template:
     name: "{project-name}-maven-clm-{stream}"
     id: github-maven-clm
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_clm
+    <<: [*lf_maven_clm, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -394,9 +390,7 @@
 - job-template:
     name: "{project-name}-maven-snyk-cli-{stream}"
     id: gerrit-maven-snyk-cli
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_snyk_cli
+    <<: [*lf_maven_snyk_cli, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -430,9 +424,7 @@
 - job-template:
     name: "{project-name}-maven-snyk-cli-{stream}"
     id: github-maven-snyk-cli
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_snyk_cli
+    <<: [*lf_maven_snyk_cli, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -530,9 +522,7 @@
 - job-template:
     name: "{project-name}-maven-javadoc-publish-{stream}-{java-version}"
     id: gerrit-maven-javadoc-publish
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_javadoc_publish
+    <<: [*lf_maven_javadoc_publish, *lf_maven_common]
 
     git-url: "$GIT_URL/$GERRIT_PROJECT"
 
@@ -561,9 +551,7 @@
 - job-template:
     name: "{project-name}-maven-javadoc-publish-{stream}-{java-version}"
     id: github-maven-javadoc-publish
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_javadoc_publish
+    <<: [*lf_maven_javadoc_publish, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -663,9 +651,7 @@
 - job-template:
     name: "{project-name}-maven-javadoc-verify-{stream}-{java-version}"
     id: gerrit-maven-javadoc-verify
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_javadoc_verify
+    <<: [*lf_maven_javadoc_verify, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -692,9 +678,7 @@
 - job-template:
     name: "{project-name}-maven-javadoc-verify-{stream}-{java-version}"
     id: github-maven-javadoc-verify
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_javadoc_verify
+    <<: [*lf_maven_javadoc_verify, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -814,9 +798,7 @@
 - job-template:
     name: "{project-name}-maven-merge-{stream}"
     id: gerrit-maven-merge
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_merge
+    <<: [*lf_maven_merge, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -845,9 +827,7 @@
 - job-template:
     name: "{project-name}-maven-merge-{stream}"
     id: github-maven-merge
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_merge
+    <<: [*lf_maven_merge, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -923,11 +903,7 @@
 - job-template:
     name: "{project-name}-maven-docker-merge-{stream}"
     id: gerrit-maven-docker-merge
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_merge
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_docker_merge
+    <<: [*lf_maven_docker_merge, *lf_maven_merge, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -955,11 +931,7 @@
 - job-template:
     name: "{project-name}-maven-docker-merge-{stream}"
     id: github-maven-docker-merge
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_merge
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_docker_merge
+    <<: [*lf_maven_docker_merge, *lf_maven_merge, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -1134,9 +1106,7 @@
 - job-template:
     name: "{project-name}-maven-stage-{stream}"
     id: gerrit-maven-stage
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_stage
+    <<: [*lf_maven_stage, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -1165,9 +1135,7 @@
 - job-template:
     name: "{project-name}-maven-stage-{stream}"
     id: github-maven-stage
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_stage
+    <<: [*lf_maven_stage, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -1259,11 +1227,7 @@
 - job-template:
     name: "{project-name}-maven-docker-stage-{stream}"
     id: gerrit-maven-docker-stage
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_stage
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_docker_stage
+    <<: [*lf_maven_docker_stage, *lf_maven_stage, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -1292,11 +1256,7 @@
 - job-template:
     name: "{project-name}-maven-docker-stage-{stream}"
     id: github-maven-docker-stage
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_stage
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_docker_stage
+    <<: [*lf_maven_docker_stage, *lf_maven_stage, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -1564,10 +1524,7 @@
 - job-template:
     name: "{project-name}-sonar"
     id: gerrit-maven-sonar
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_sonar
-    <<: *mvn_sonar_builders
+    <<: [*mvn_sonar_builders, *lf_maven_sonar, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -1583,10 +1540,7 @@
 - job-template:
     name: "{project-name}-sonar-verify"
     id: gerrit-maven-sonar-verify
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_sonar
-    <<: *mvn_sonar_builders
+    <<: [*mvn_sonar_builders, *lf_maven_sonar, *lf_maven_common]
 
     sonarcloud: true
     scan-dev-branch: true
@@ -1637,10 +1591,7 @@
 - job-template:
     name: "{project-name}-sonar-prescan-script"
     id: gerrit-maven-sonar-prescan-script
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_sonar
-    <<: *mvn_sonar_builders_prescan_script
+    <<: [*mvn_sonar_builders_prescan_script, *lf_maven_sonar, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -1656,9 +1607,7 @@
 - job-template:
     name: "{project-name}-sonar"
     id: github-maven-sonar
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_sonar
+    <<: [*lf_maven_sonar, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -1695,10 +1644,7 @@
 - job-template:
     name: "{project-name}-sonar-prescan-script"
     id: github-maven-sonar-prescan-script
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_sonar
-    <<: *mvn_sonar_builders_prescan_script
+    <<: [*mvn_sonar_builders_prescan_script, *lf_maven_sonar, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -1815,9 +1761,7 @@
 - job-template:
     name: "{project-name}-maven-verify-{stream}-{mvn-version}-{java-version}"
     id: gerrit-maven-verify
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_verify
+    <<: [*lf_maven_verify, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -1845,9 +1789,7 @@
 - job-template:
     name: "{project-name}-maven-verify-{stream}-{mvn-version}-{java-version}"
     id: github-maven-verify
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_verify
+    <<: [*lf_maven_verify, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -1911,11 +1853,7 @@
 - job-template:
     name: "{project-name}-maven-docker-verify-{stream}-{mvn-version}-{java-version}"
     id: gerrit-maven-docker-verify
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_verify
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_docker_verify
+    <<: [*lf_maven_docker_verify, *lf_maven_verify, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -1943,11 +1881,7 @@
 - job-template:
     name: "{project-name}-maven-docker-verify-{stream}-{mvn-version}-{java-version}"
     id: github-maven-docker-verify
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_verify
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_docker_verify
+    <<: [*lf_maven_docker_verify, *lf_maven_verify, *lf_maven_common]
 
     properties:
       - lf-infra-properties:
@@ -2050,9 +1984,7 @@
 - job-template:
     name: "{project-name}-maven-verify-deps-{stream}-{mvn-version}-{java-version}"
     id: gerrit-maven-verify-dependencies
-    <<: *lf_maven_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_maven_verify_dependencies
+    <<: [*lf_maven_verify_dependencies, *lf_maven_common]
 
     scm:
       - lf-infra-gerrit-scm:

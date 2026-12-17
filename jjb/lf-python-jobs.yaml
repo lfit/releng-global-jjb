@@ -157,8 +157,7 @@
 - job-template:
     name: "{project-name}-tox-nexus-iq-clm"
     id: gerrit-tox-nexus-iq-clm
-    <<: *lf_python_common
-    <<: *lf_tox_nexus_iq_clm
+    <<: [*lf_tox_nexus_iq_clm, *lf_python_common]
 
     ######################
     # Default parameters #
@@ -203,8 +202,7 @@
 - job-template:
     name: "{project-name}-tox-nexus-iq"
     id: github-tox-nexus-iq-clm
-    <<: *lf_python_common
-    <<: *lf_tox_nexus_iq_clm
+    <<: [*lf_tox_nexus_iq_clm, *lf_python_common]
 
     properties:
       - lf-infra-properties:
@@ -468,8 +466,7 @@
 - job-template:
     name: "{project-name}-cli-sonar"
     id: gerrit-cli-sonar
-    <<: *lf_python_common
-    <<: *lf_cli_sonar
+    <<: [*lf_cli_sonar, *lf_python_common]
 
     ######################
     # Default parameters #
@@ -515,8 +512,7 @@
 - job-template:
     name: "{project-name}-cli-sonar"
     id: github-cli-sonar
-    <<: *lf_python_common
-    <<: *lf_cli_sonar
+    <<: [*lf_cli_sonar, *lf_python_common]
 
     properties:
       - lf-infra-properties:
@@ -688,8 +684,7 @@
 - job-template:
     name: "{project-name}-tox-sonar"
     id: gerrit-tox-sonar
-    <<: *lf_python_common
-    <<: *lf_tox_sonar
+    <<: [*lf_tox_sonar, *lf_python_common]
 
     ######################
     # Default parameters #
@@ -735,8 +730,7 @@
 - job-template:
     name: "{project-name}-tox-sonar"
     id: github-tox-sonar
-    <<: *lf_python_common
-    <<: *lf_tox_sonar
+    <<: [*lf_tox_sonar, *lf_python_common]
 
     properties:
       - lf-infra-properties:
@@ -1267,8 +1261,7 @@
 - job-template:
     name: "{project-name}-pypi-verify-{stream}"
     id: gerrit-pypi-verify
-    <<: *lf_pypi_common
-    <<: *lf_pypi_verify_builders
+    <<: [*lf_pypi_verify_builders, *lf_pypi_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -1304,8 +1297,7 @@
 - job-template:
     name: "{project-name}-pypi-verify-{stream}"
     id: github-pypi-verify
-    <<: *lf_pypi_common
-    <<: *lf_pypi_verify_builders
+    <<: [*lf_pypi_verify_builders, *lf_pypi_common]
 
     properties:
       - github:
@@ -1336,8 +1328,7 @@
 - job-template:
     name: "{project-name}-pypi-merge-{stream}"
     id: gerrit-pypi-merge
-    <<: *lf_pypi_common
-    <<: *lf_pypi_publish_builders
+    <<: [*lf_pypi_publish_builders, *lf_pypi_common]
 
     cron: "" # avoid for pypi which rejects duplicates
     pypi-repo: pypi-test
@@ -1373,8 +1364,7 @@
 - job-template:
     name: "{project-name}-pypi-merge-{stream}"
     id: github-pypi-merge
-    <<: *lf_pypi_common
-    <<: *lf_pypi_publish_builders
+    <<: [*lf_pypi_publish_builders, *lf_pypi_common]
 
     cron: ""
     pypi-repo: pypi-test
@@ -1413,8 +1403,7 @@
 - job-template:
     name: "{project-name}-pypi-stage-{stream}"
     id: gerrit-pypi-stage
-    <<: *lf_pypi_common
-    <<: *lf_pypi_publish_builders
+    <<: [*lf_pypi_publish_builders, *lf_pypi_common]
 
     cron: ""
     pypi-repo: pypi-test
@@ -1451,8 +1440,7 @@
 - job-template:
     name: "{project-name}-pypi-stage-{stream}"
     id: github-pypi-stage
-    <<: *lf_pypi_common
-    <<: *lf_pypi_publish_builders
+    <<: [*lf_pypi_publish_builders, *lf_pypi_common]
 
     cron: ""
     pypi-repo: pypi-test

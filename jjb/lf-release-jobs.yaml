@@ -106,9 +106,7 @@
 - job-template:
     name: "{project-name}-release-verify-{stream}"
     id: gerrit-release-verify
-    <<: *lf_release_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_release_verify
+    <<: [*lf_release_verify, *lf_release_common]
 
     wrappers:
       - lf-infra-wrappers:
@@ -148,9 +146,7 @@
 - job-template:
     name: "{project-name}-release-verify-{stream}"
     id: github-release-verify
-    <<: *lf_release_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_release_verify
+    <<: [*lf_release_verify, *lf_release_common]
 
     properties:
       - lf-infra-properties:
@@ -270,9 +266,7 @@
 - job-template:
     name: "{project-name}-release-merge-{stream}"
     id: gerrit-release-merge
-    <<: *lf_release_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_release_merge
+    <<: [*lf_release_merge, *lf_release_common]
 
     wrappers:
       - lf-infra-wrappers:
@@ -318,9 +312,7 @@
 - job-template:
     name: "{project-name}-release-merge-{stream}"
     id: github-release-merge
-    <<: *lf_release_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_release_merge
+    <<: [*lf_release_merge, *lf_release_common]
 
     properties:
       - lf-infra-properties:
@@ -488,9 +480,7 @@
 - job-template:
     name: "{project-name}-pypi-release-merge"
     id: gerrit-pypi-release-merge
-    <<: *lf_release_common
-    <<: *lf_pypi_release_wrappers
-    <<: *lf_pypi_release
+    <<: [*lf_pypi_release, *lf_pypi_release_wrappers, *lf_release_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -522,9 +512,7 @@
 - job-template:
     name: "{project-name}-pypi-release-merge"
     id: github-pypi-release-merge
-    <<: *lf_release_common
-    <<: *lf_pypi_release_wrappers
-    <<: *lf_pypi_release
+    <<: [*lf_pypi_release, *lf_pypi_release_wrappers, *lf_release_common]
 
     properties:
       - github:
@@ -555,9 +543,7 @@
 - job-template:
     name: "{project-name}-pypi-release-verify"
     id: gerrit-pypi-release-verify
-    <<: *lf_release_common
-    <<: *lf_pypi_verify_wrappers
-    <<: *lf_pypi_release
+    <<: [*lf_pypi_release, *lf_pypi_verify_wrappers, *lf_release_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -593,9 +579,7 @@
 - job-template:
     name: "{project-name}-pypi-release-verify"
     id: github-pypi-release-verify
-    <<: *lf_release_common
-    <<: *lf_pypi_verify_wrappers
-    <<: *lf_pypi_release
+    <<: [*lf_pypi_release, *lf_pypi_verify_wrappers, *lf_release_common]
 
     properties:
       - github:
@@ -699,8 +683,7 @@
 - job-template:
     name: "{project-name}-packagecloud-release-verify"
     id: gerrit-packagecloud-release-verify
-    <<: *lf_release_common
-    <<: *lf_packagecloud_release_common
+    <<: [*lf_packagecloud_release_common, *lf_release_common]
 
     wrappers:
       - lf-infra-wrappers:
@@ -748,8 +731,7 @@
 - job-template:
     name: "{project-name}-packagecloud-release-merge"
     id: gerrit-packagecloud-release-merge
-    <<: *lf_release_common
-    <<: *lf_packagecloud_release_common
+    <<: [*lf_packagecloud_release_common, *lf_release_common]
 
     wrappers:
       - lf-infra-wrappers:

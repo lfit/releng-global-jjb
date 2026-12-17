@@ -70,9 +70,7 @@
 - job-template:
     name: "info-vote"
     id: info-vote-verify
-    <<: *lf_info_vote_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_info_vote_verify
+    <<: [*lf_info_vote_verify, *lf_info_vote_common]
 
     scm:
       - lf-infra-gerrit-scm:

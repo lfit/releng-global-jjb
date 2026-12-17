@@ -1,0 +1,15 @@
+---
+fixes:
+  - |
+    Job templates merge their anchors with one ``<<:`` list, for example
+    ``<<: [*lf_jenkins_sandbox_cleanup, *lf_jjb_common]``, in place of
+    repeated ``<<:`` keys, of which PyYAML 6.0.5 merges only the last. In
+    a list the anchor named first takes precedence, so each list names the
+    anchors in the reverse order of the old keys. With PyYAML 6.0.3 or
+    6.0.5 the templates generate the same job XML as before.
+upgrade:
+  - |
+    Do not generate jobs with PyYAML 6.0.4. It reads a ``<<:`` list in the
+    reverse order, so jobs take the settings of the wrong anchor without
+    an error. A ``PyYAML<6.0.5`` pin selects 6.0.4: change it to
+    ``PyYAML<6.0.4`` or ``PyYAML!=6.0.4`` before updating to this release.

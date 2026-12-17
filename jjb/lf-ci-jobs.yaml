@@ -577,16 +577,12 @@
 - job-template:
     name: "{project-name}-jenkins-sandbox-cleanup"
     id: gerrit-jenkins-sandbox-cleanup
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_jenkins_sandbox_cleanup
+    <<: [*lf_jenkins_sandbox_cleanup, *lf_jjb_common]
 
 - job-template:
     name: "{project-name}-jenkins-sandbox-cleanup"
     id: github-jenkins-sandbox-cleanup
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_jenkins_sandbox_cleanup
+    <<: [*lf_jenkins_sandbox_cleanup, *lf_jjb_common]
 
 ##################
 # JJB DEPLOY JOB #
@@ -652,9 +648,7 @@
 - job-template:
     name: "{project-name}-jjb-deploy-job"
     id: gerrit-jjb-deploy-job
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_jjb_deploy_job
+    <<: [*lf_jjb_deploy_job, *lf_jjb_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -687,9 +681,7 @@
 - job-template:
     name: "{project-name}-jjb-deploy-job"
     id: github-jjb-deploy-job
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_jjb_deploy_job
+    <<: [*lf_jjb_deploy_job, *lf_jjb_common]
 
     properties:
       - lf-infra-properties:
@@ -752,9 +744,7 @@
 - job-template:
     name: "{project-name}-jjb-merge"
     id: gerrit-jjb-merge
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_jjb_merge
+    <<: [*lf_jjb_merge, *lf_jjb_common]
 
     git-url: "$GIT_URL/$GERRIT_PROJECT"
 
@@ -784,9 +774,7 @@
 - job-template:
     name: "{project-name}-jjb-merge"
     id: github-jjb-merge
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_jjb_merge
+    <<: [*lf_jjb_merge, *lf_jjb_common]
 
     #####################
     # Job Configuration #
@@ -877,9 +865,7 @@
 - job-template:
     name: "{project-name}-jjb-verify"
     id: gerrit-jjb-verify
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_jjb_verify
+    <<: [*lf_jjb_verify, *lf_jjb_common]
 
     ######################
     # Default parameters #
@@ -917,9 +903,7 @@
 - job-template:
     name: "{project-name}-jjb-verify"
     id: github-jjb-verify
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_jjb_verify
+    <<: [*lf_jjb_verify, *lf_jjb_common]
 
     #####################
     # Job Configuration #
@@ -1003,9 +987,7 @@
 - job-template:
     name: "{project-name}-jjb-verify-upstream-gjjb"
     id: gerrit-jjb-verify-upstream-gjjb
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_jjb_verify_upstream_gjjb
+    <<: [*lf_jjb_verify_upstream_gjjb, *lf_jjb_common]
 
     ######################
     # Default parameters #
@@ -1033,9 +1015,7 @@
 - job-template:
     name: "{project-name}-jjb-verify-upstream-gjjb"
     id: github-jjb-verify-upstream-gjjb
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_jjb_verify_upstream_gjjb
+    <<: [*lf_jjb_verify_upstream_gjjb, *lf_jjb_common]
 
     ######################
     # Default parameters #
@@ -1239,9 +1219,7 @@
 - job-template:
     name: "{project-name}-info-yaml-verify"
     id: gerrit-info-yaml-verify
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_info_yaml_verify
+    <<: [*lf_info_yaml_verify, *lf_jjb_common]
 
     git-url: "$GIT_URL/$GERRIT_PROJECT"
 
@@ -1273,9 +1251,7 @@
 - job-template:
     name: "{project-name}-info-yaml-verify"
     id: github-info-yaml-verify
-    <<: *lf_jjb_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_info_yaml_verify
+    <<: [*lf_info_yaml_verify, *lf_jjb_common]
 
     github-url: "https://github.com"
     properties:
@@ -1522,9 +1498,7 @@
 - job-template:
     name: "{project-name}-packer-merge-{platforms}-{templates}"
     id: gerrit-packer-merge
-    <<: *lf_packer_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_packer_merge
+    <<: [*lf_packer_merge, *lf_packer_common]
 
     ######################
     # Default parameters #
@@ -1594,9 +1568,7 @@
 - job-template:
     name: "{project-name}-packer-merge-{platforms}-{templates}"
     id: github-packer-merge
-    <<: *lf_packer_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_packer_merge
+    <<: [*lf_packer_merge, *lf_packer_common]
 
     #####################
     # Job Configuration #
@@ -1658,9 +1630,7 @@
 - job-template:
     name: "{project-name}-packer-verify-build-{platforms}-{templates}"
     id: gerrit-packer-verify-build
-    <<: *lf_packer_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_packer_merge
+    <<: [*lf_packer_merge, *lf_packer_common]
 
     ######################
     # Default parameters #
@@ -1724,9 +1694,7 @@
 - job-template:
     name: "{project-name}-packer-verify-build-{platforms}-{templates}"
     id: github-packer-verify-build
-    <<: *lf_packer_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_packer_merge
+    <<: [*lf_packer_merge, *lf_packer_common]
 
     #####################
     # Job Configuration #
@@ -1822,9 +1790,7 @@
 - job-template:
     name: "{project-name}-packer-verify"
     id: gerrit-packer-verify
-    <<: *lf_packer_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_packer_verify
+    <<: [*lf_packer_verify, *lf_packer_common]
 
     ######################
     # Default parameters #
@@ -1862,9 +1828,7 @@
 - job-template:
     name: "{project-name}-packer-verify"
     id: github-packer-verify
-    <<: *lf_packer_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_packer_verify
+    <<: [*lf_packer_verify, *lf_packer_common]
 
     #####################
     # Job Configuration #
@@ -2348,56 +2312,38 @@
 - job-template:
     name: "{project-name}-sonar"
     id: gerrit-sonar
-    <<: *lf_sonar_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_builders
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_gerrit_common
+    <<: [*lf_sonar_gerrit_common, *lf_sonar_builders, *lf_sonar_common]
 
 - job-template:
     name: "{project-name}-sonar"
     id: github-sonar
-    <<: *lf_sonar_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_builders
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_github_common
+    <<: [*lf_sonar_github_common, *lf_sonar_builders, *lf_sonar_common]
 
 - job-template:
     name: "{project-name}-sonar-prescan"
     id: gerrit-sonar-prescan
-    <<: *lf_sonar_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_builders_prescan
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_gerrit_common
+    <<: [*lf_sonar_gerrit_common, *lf_sonar_builders_prescan, *lf_sonar_common]
 
 - job-template:
     name: "{project-name}-sonar-prescan"
     id: github-sonar-prescan
-    <<: *lf_sonar_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_builders_prescan
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_github_common
+    <<: [*lf_sonar_github_common, *lf_sonar_builders_prescan, *lf_sonar_common]
 
 - job-template:
     name: "{project-name}-sonar-prescan-script"
     id: gerrit-sonar-prescan-script
-    <<: *lf_sonar_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_builders_prescan_script
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_gerrit_common
+    <<:
+      - *lf_sonar_gerrit_common
+      - *lf_sonar_builders_prescan_script
+      - *lf_sonar_common
 
 - job-template:
     name: "{project-name}-sonar-prescan-script"
     id: github-sonar-prescan-script
-    <<: *lf_sonar_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_builders_prescan_script
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_sonar_github_common
+    <<:
+      - *lf_sonar_github_common
+      - *lf_sonar_builders_prescan_script
+      - *lf_sonar_common
 
 #############
 # Pipelines #
@@ -2444,8 +2390,7 @@
 - job-template:
     name: "lf-pipelines-verify"
     id: lf-pipelines-verify
-    <<: *lf_pipelines_common
-    <<: *lf_global_pipelines_common
+    <<: [*lf_global_pipelines_common, *lf_pipelines_common]
 
     project-type: pipeline
     pipeline-scm:

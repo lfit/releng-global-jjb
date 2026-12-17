@@ -212,9 +212,7 @@
     # The purpose of this job template is to run a docker build, and potentially
     # test validation of the docker image
 
-    <<: *lf_docker_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *docker_verify_common
+    <<: [*docker_verify_common, *lf_docker_common]
 
     triggers:
       - gerrit:
@@ -236,9 +234,7 @@
     # The purpose of this job template is to run a docker build, and potentially
     # test validation of the docker image
 
-    <<: *lf_docker_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *docker_verify_common
+    <<: [*docker_verify_common, *lf_docker_common]
 
     properties:
       - lf-infra-properties:
@@ -280,9 +276,7 @@
     # The purpose of this job template is to run a docker build, and potentially
     # test validation of the docker image
 
-    <<: *lf_docker_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *docker_merge_common
+    <<: [*docker_merge_common, *lf_docker_common]
 
     triggers:
       - timed: "{obj:cron}"
@@ -305,9 +299,7 @@
     # The purpose of this job template is to run a docker build, and potentially
     # test validation of the docker image
 
-    <<: *lf_docker_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *docker_merge_common
+    <<: [*docker_merge_common, *lf_docker_common]
 
     properties:
       - lf-infra-properties:
@@ -431,9 +423,7 @@
 - job-template:
     name: "{project-name}-docker-snyk-cli-{stream}"
     id: gerrit-docker-snyk-cli
-    <<: *lf_docker_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_docker_snyk_cli
+    <<: [*lf_docker_snyk_cli, *lf_docker_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -467,9 +457,7 @@
 - job-template:
     name: "{project-name}-docker-snyk-cli-{stream}"
     id: github-docker-snyk-cli
-    <<: *lf_docker_common
-    # yamllint disable-line rule:key-duplicates
-    <<: *lf_docker_snyk_cli
+    <<: [*lf_docker_snyk_cli, *lf_docker_common]
 
     properties:
       - lf-infra-properties:

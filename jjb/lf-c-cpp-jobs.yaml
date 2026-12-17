@@ -105,8 +105,7 @@
     # build with configure/make and publish to PackageCloud on command
     name: "{project-name}-autotools-packagecloud-stage-{stream}"
     id: gerrit-autotools-packagecloud-stage
-    <<: *lf_autotools_common
-    <<: *lf_autotools_packagecloud_stage
+    <<: [*lf_autotools_packagecloud_stage, *lf_autotools_common]
 
     ######################
     # Default parameters #
@@ -148,8 +147,7 @@
     name: "{project-name}-autotools-packagecloud-stage-{stream}"
     id: github-autotools-packagecloud-stage
     concurrent: true
-    <<: *lf_autotools_common
-    <<: *lf_autotools_packagecloud_stage
+    <<: [*lf_autotools_packagecloud_stage, *lf_autotools_common]
 
     properties:
       - lf-infra-properties:
@@ -244,8 +242,7 @@
     name: "{project-name}-autotools-sonarqube"
     id: gerrit-autotools-sonarqube
     concurrent: false
-    <<: *lf_autotools_common
-    <<: *lf_autotools_sonarqube
+    <<: [*lf_autotools_sonarqube, *lf_autotools_common]
 
     gerrit_sonar_triggers:
       - comment-added-contains-event:
@@ -278,8 +275,7 @@
     name: "{project-name}-autotools-sonarqube"
     id: github-autotools-sonarqube
     concurrent: false
-    <<: *lf_autotools_common
-    <<: *lf_autotools_sonarqube
+    <<: [*lf_autotools_sonarqube, *lf_autotools_common]
 
     scm:
       - lf-infra-github-scm:
@@ -369,8 +365,7 @@
     name: "{project-name}-autotools-verify-{stream}"
     id: gerrit-autotools-verify
     concurrent: true
-    <<: *lf_autotools_common
-    <<: *lf_autotools_verify
+    <<: [*lf_autotools_verify, *lf_autotools_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -399,8 +394,7 @@
     name: "{project-name}-autotools-verify-{stream}"
     id: github-autotools-verify
     concurrent: true
-    <<: *lf_autotools_common
-    <<: *lf_autotools_verify
+    <<: [*lf_autotools_verify, *lf_autotools_common]
 
     properties:
       - lf-infra-properties:
@@ -523,8 +517,7 @@
     name: "{project-name}-cmake-sonar"
     id: gerrit-cmake-sonar
     concurrent: false
-    <<: *lf_cmake_common
-    <<: *lf_cmake_sonar
+    <<: [*lf_cmake_sonar, *lf_cmake_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -555,8 +548,7 @@
     name: "{project-name}-cmake-sonar"
     id: github-cmake-sonar
     concurrent: false
-    <<: *lf_cmake_common
-    <<: *lf_cmake_sonar
+    <<: [*lf_cmake_sonar, *lf_cmake_common]
 
     properties:
       - lf-infra-properties:
@@ -652,8 +644,7 @@
     name: "{project-name}-cmake-sonarqube"
     id: gerrit-cmake-sonarqube
     concurrent: false
-    <<: *lf_cmake_common
-    <<: *lf_cmake_sonarqube
+    <<: [*lf_cmake_sonarqube, *lf_cmake_common]
 
     gerrit_sonar_triggers:
       - comment-added-contains-event:
@@ -686,8 +677,7 @@
     name: "{project-name}-cmake-sonarqube"
     id: github-cmake-sonarqube
     concurrent: false
-    <<: *lf_cmake_common
-    <<: *lf_cmake_sonarqube
+    <<: [*lf_cmake_sonarqube, *lf_cmake_common]
 
     scm:
       - lf-infra-github-scm:
@@ -804,8 +794,7 @@
     name: "{project-name}-cmake-stage-{stream}"
     id: gerrit-cmake-stage
     concurrent: true
-    <<: *lf_cmake_common
-    <<: *lf_cmake_stage
+    <<: [*lf_cmake_stage, *lf_cmake_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -836,8 +825,7 @@
     name: "{project-name}-cmake-stage-{stream}"
     id: github-cmake-stage
     concurrent: true
-    <<: *lf_cmake_common
-    <<: *lf_cmake_stage
+    <<: [*lf_cmake_stage, *lf_cmake_common]
 
     properties:
       - lf-infra-properties:
@@ -936,8 +924,7 @@
     # build with cmake and publish to PackageCloud on command
     name: "{project-name}-cmake-packagecloud-stage-{stream}"
     id: gerrit-cmake-packagecloud-stage
-    <<: *lf_cmake_common
-    <<: *lf_cmake_pc_stage
+    <<: [*lf_cmake_pc_stage, *lf_cmake_common]
 
     ######################
     # Default parameters #
@@ -979,8 +966,7 @@
     name: "{project-name}-cmake-packagecloud-stage-{stream}"
     id: github-cmake-packagecloud-stage
     concurrent: true
-    <<: *lf_cmake_common
-    <<: *lf_cmake_pc_stage
+    <<: [*lf_cmake_pc_stage, *lf_cmake_common]
 
     properties:
       - lf-infra-properties:
@@ -1077,8 +1063,7 @@
     name: "{project-name}-cmake-verify-{stream}"
     id: gerrit-cmake-verify
     concurrent: true
-    <<: *lf_cmake_common
-    <<: *lf_cmake_verify
+    <<: [*lf_cmake_verify, *lf_cmake_common]
 
     scm:
       - lf-infra-gerrit-scm:
@@ -1107,8 +1092,7 @@
     name: "{project-name}-cmake-verify-{stream}"
     id: github-cmake-verify
     concurrent: true
-    <<: *lf_cmake_common
-    <<: *lf_cmake_verify
+    <<: [*lf_cmake_verify, *lf_cmake_common]
 
     properties:
       - lf-infra-properties:
