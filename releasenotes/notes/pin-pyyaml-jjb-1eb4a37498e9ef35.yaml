@@ -1,0 +1,17 @@
+---
+fixes:
+  - |
+    The JJB verify, merge and deploy jobs, the Jenkins sandbox cleanup job
+    and the JJB tox environments install PyYAML below 6.0.4. PyYAML 6.0.5
+    merges only the last of repeated ``<<:`` keys in a mapping, which the
+    job templates use to merge two or three anchors, so jobs lost the
+    settings of the first anchor and JJB failed with "Missing parameter",
+    for example for ``jjb-cache``. PyYAML 6.0.4 resolves merge keys by
+    string identity and reads a ``<<: [*a, *b]`` list in the reverse order
+    from 6.0.3 and 6.0.5.
+upgrade:
+  - |
+    A JJB merge job already deployed to Jenkins installs the newer PyYAML
+    and so cannot deploy its own update. Deploy the updated jobs once with
+    PyYAML below 6.0.4 by other means, for example ``jenkins-jobs update``
+    from a workstation.

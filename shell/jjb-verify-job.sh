@@ -18,8 +18,9 @@ source ~/lf-env.sh
 lf-git-validate-jira-urls
 lf-jjb-check-ascii
 
+# PyYAML 6.0.4 and 6.0.5 change how "<<:" merge keys combine
 lf-activate-venv --python python3 --venv-file /tmp/.jjb_venv \
-    jenkins-job-builder setuptools==65.7.0
+    jenkins-job-builder setuptools==65.7.0 "PyYAML<6.0.4"
 
 jenkins-jobs test --recursive -o archives/job-configs --config-xml jjb/
 
