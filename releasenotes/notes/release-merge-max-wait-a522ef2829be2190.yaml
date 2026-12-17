@@ -1,0 +1,11 @@
+---
+fixes:
+  - |
+    Release-merge jobs now wait for Nexus to finish promoting a staging
+    repository for as long as the job's ``build-timeout`` allows, less 10
+    minutes for tagging, pushing and the log upload. Before this,
+    ``lftools-uv nexus release`` gave up after its 60-minute ``--max-wait``
+    default, so a promotion that took longer, such as the 74 to 79 minutes
+    seen for ODL ietf releases, failed the job even though Nexus went on
+    to release the repository. When ``BUILD_TIMEOUT`` is not set, lftools-uv
+    keeps its own default.

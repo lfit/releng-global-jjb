@@ -687,11 +687,28 @@ nexus_release(){
 
     #Run the loop twice, to catch errors on either nexus repo
     if [[ "$JOB_NAME" =~ "merge" ]] && [[ "$DRY_RUN" = false ]]; then
+        # Let lftools-uv wait for Nexus as long as the Jenkins build timeout
+        # allows. BUILD_TIMEOUT is in milliseconds; keep 10 minutes for
+        # tagging, pushing and the log upload. Without it, lftools-uv uses
+        # its own default.
+        local max_wait=""
+        if [[ "${BUILD_TIMEOUT:-}" =~ ^[0-9]+$ ]]; then
+            max_wait=$(( BUILD_TIMEOUT / 60000 - SECONDS / 60 - 10 ))
+            if [[ $max_wait -lt 1 ]]; then
+                max_wait=1
+            fi
+            echo "INFO: Waiting up to $max_wait minute(s) for each release"
+        fi
         for staging_url in $(zcat "$PATCH_DIR"/staging-repo.txt.gz | awk -e '{print $2}'); do
             NEXUS_URL=$(echo "$staging_url" | sed -e 's|^[^/]*//||' -e 's|/.*$||')
             STAGING_REPO=${staging_url#*repositories/}
             echo "INFO: Promoting $STAGING_REPO on $NEXUS_URL."
-            lftools-uv nexus release --server https://"$NEXUS_URL" "$STAGING_REPO"
+            if [[ -n "$max_wait" ]]; then
+                lftools-uv nexus release --max-wait "$max_wait" \
+                    --server https://"$NEXUS_URL" "$STAGING_REPO"
+            else
+                lftools-uv nexus release --server https://"$NEXUS_URL" "$STAGING_REPO"
+            fi
         done
     fi
 }
