@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
       - name: Get tag
         id: tag
-        uses: devops-actions/action-get-tag@7121a0d02be4cc926d0866b83de2a62688199687 # v1.0.4
+        uses: devops-actions/action-get-tag@793b0c9c4502c19384a25ca87b7bf1f3f7c05ac5 # v2.0.0
       - name: Configure Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
