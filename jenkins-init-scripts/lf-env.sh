@@ -598,7 +598,7 @@ _lf-install-uv () {
 }
 
 _lf-lftools-uv () {
-    local version="${LFTOOLS_UV_VERSION:-0.11.0}"
+    local version="${LFTOOLS_UV_VERSION:-0.12.1}"
     local python="${LFTOOLS_UV_PYTHON:-3.12}"
     local spec="lftools-uv[pinned]==${version}"
     local upstream="https://pypi.org/simple"

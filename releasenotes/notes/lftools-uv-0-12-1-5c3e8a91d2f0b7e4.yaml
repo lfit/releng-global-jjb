@@ -1,0 +1,15 @@
+---
+upgrade:
+  - |
+    The ``lftools-uv`` function in ``lf-env.sh`` runs lftools-uv 0.12.1, up
+    from 0.11.0, and the ``lftools`` and ``license`` tox environments ask for
+    it too. Every command global-jjb runs takes the same options as before.
+    The pinned dependencies move on, openstacksdk among them, from 4.22.0 to
+    4.26.0, which ships the data files that 4.23.0 lacked.
+fixes:
+  - |
+    ``lftools-uv nexus release`` now waits for a promotion that an earlier
+    run started, where it used to fail with HTTP 500 "already
+    transitioning". With the ``--max-wait`` that ``release-job.sh`` now
+    works out from the build timeout, a release-merge job no longer fails
+    when Nexus takes more than 60 minutes to release a staging repository.
