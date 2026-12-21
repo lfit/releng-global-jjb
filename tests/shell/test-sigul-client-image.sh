@@ -100,6 +100,38 @@ SH
     assert_contains "$(cat "$SCRATCH/docker.log")" "docker run" "docker calls"
 }
 
+test_sign_dir_downloads_helpers_from_pinned_ref () {
+    signing_environment
+    unset SIGUL_CLIENT_IMAGE
+    export GLOBAL_JJB_VERSION=v0.98.2
+    logging_docker
+    stub sudo <<'STUB'
+exit 0
+STUB
+    stub wget <<'STUB'
+if [[ $# != 3 || $1 != -O ]]; then
+    printf 'expected one download URL, got: %s\n' "$*" >&2
+    exit 1
+fi
+printf '%s\n' "$3" >> "$SCRATCH/downloads"
+printf 'stub download\n' > "$2"
+STUB
+
+    # Exercise the Ubuntu fallback regardless of the test host's distro.
+    printf 'ID=ubuntu\nVERSION_ID=22.04\n' > "$SCRATCH/os-release"
+    sed 's|/etc/os-release|./os-release|g' \
+        "$REPO_ROOT/shell/sigul-sign-dir.sh" > "$SCRATCH/sign.sh"
+    bash "$SCRATCH/sign.sh" </dev/null > "$SCRATCH/out" 2>&1 \
+        || fail "sigul-sign-dir.sh failed: $(cat "$SCRATCH/out")"
+
+    local base_url="https://raw.githubusercontent.com/lfit/releng-global-jjb/v0.98.2"
+    assert_eq "$(cat "$SCRATCH/downloads")" \
+        "$base_url/shell/sigul-sign.sh
+$base_url/shell/sigul-sign-git-tag.sh
+$base_url/docker/Dockerfile" "helper download URLs"
+    assert_contains "$(cat "$SCRATCH/docker.log")" "docker build" "docker calls"
+}
+
 # The tag-git-repo function of release-job.sh, alone.
 tag_function () {
     awk '/^tag-git-repo\(\)\{/,/^}$/' "$REPO_ROOT/shell/release-job.sh"
