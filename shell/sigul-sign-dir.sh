@@ -18,6 +18,7 @@ set -e -o pipefail
 # the tag the submodule is pinned to so a job cannot pick up a helper
 # newer than the global-jjb it was generated from.
 GLOBAL_JJB_VERSION="${GLOBAL_JJB_VERSION:-master}"
+GLOBAL_JJB_URL="https://raw.githubusercontent.com/lfit/releng-global-jjb/${GLOBAL_JJB_VERSION}"
 
 # shellcheck disable=SC1090
 . ~/lf-env.sh
@@ -113,15 +114,9 @@ else
     if [[ "$OS_DIST_RELEASE" == "8" && "${OS}" =~ ^(fedora|centos|redhat)$ ]] || \
        [[ "$OS_RELEASE" =~ ^(20.04|22.04|24.04)$ && "${OS}" =~ ^(ubuntu|debian)$ ]]; then
         # Get Dockerfile and entrypoint scripts to build the docker image.
-        # shellcheck disable=SC2140
-        wget -O "${WORKSPACE}/sigul-sign.sh" "https://raw.githubusercontent.com/"\
-    "lfit/releng-global-jjb/${GLOBAL_JJB_VERSION}/shell/sigul-sign.sh"
-        # shellcheck disable=SC2140
-        wget -O "${WORKSPACE}/sigul-sign-git-tag.sh" "https://raw.githubusercontent.com/"\
-    "lfit/releng-global-jjb/${GLOBAL_JJB_VERSION}/shell/sigul-sign-git-tag.sh"
-        # shellcheck disable=SC2140
-        wget -O "${WORKSPACE}/Dockerfile" "https://raw.githubusercontent.com/"\
-    "lfit/releng-global-jjb/${GLOBAL_JJB_VERSION}/docker/Dockerfile"
+        wget -O "${WORKSPACE}/sigul-sign.sh" "${GLOBAL_JJB_URL}/shell/sigul-sign.sh"
+        wget -O "${WORKSPACE}/sigul-sign-git-tag.sh" "${GLOBAL_JJB_URL}/shell/sigul-sign-git-tag.sh"
+        wget -O "${WORKSPACE}/Dockerfile" "${GLOBAL_JJB_URL}/docker/Dockerfile"
 
         # Validate downloaded files are non-empty
         for f in "${WORKSPACE}/sigul-sign.sh" \

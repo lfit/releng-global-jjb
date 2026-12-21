@@ -1,0 +1,6 @@
+---
+fixes:
+  - |
+    Fix helper downloads for Sigul directory signing when Jenkins builds the
+    signing image. Pass one URL per download so Maven staging jobs can fetch
+    both helper scripts and the Dockerfile from the configured Global JJB ref.
